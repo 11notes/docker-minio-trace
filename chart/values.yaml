@@ -1,0 +1,67 @@
+image:
+  repository: 11notes/minio-trace
+  tag: ""
+  pullPolicy: IfNotPresent
+
+replicaCount: 1
+nameOverride: ""
+fullnameOverride: ""
+
+env:
+  timezone: "Europe/Zurich"
+  endpoint: "minio:9000"
+  secret: "minio-secret"
+extraEnv: []
+
+ports:
+  metrics: 9090
+
+service:
+  type: ClusterIP
+  annotations: {}
+
+serviceMonitor:
+  enabled: true
+  namespace: ""
+  interval: 30s
+  metricPrefix: ""
+  labels:
+    release: kube-prometheus-stack
+
+containerSecurityContext:
+  runAsUser: 1000
+  runAsGroup: 1000
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+
+startupProbe:
+  exec:
+    command:
+      - healthcheck
+  periodSeconds: 5
+  timeoutSeconds: 5
+  failureThreshold: 60
+
+readinessProbe:
+  exec:
+    command:
+      - healthcheck
+  periodSeconds: 10
+  timeoutSeconds: 5
+  failureThreshold: 3
+  successThreshold: 1
+
+livenessProbe:
+  exec:
+    command:
+      - healthcheck
+  periodSeconds: 20
+  timeoutSeconds: 10
+  failureThreshold: 6
+
+resources: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}
+podAnnotations: {}
+podLabels: {}

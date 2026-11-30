@@ -1,0 +1,15 @@
+apiVersion: v2
+name: miniotrace
+description: run minio-trace rootless and distroless on k8s
+type: application
+version: 0.0.1
+appVersion: 1.0.0
+home: https://github.com/11notes/docker-minio-trace
+sources:
+  - https://github.com/11notes/docker-minio-trace
+keywords:
+  - S3
+  - minio
+  - prometheus
+maintainers:
+  - name: 11notes

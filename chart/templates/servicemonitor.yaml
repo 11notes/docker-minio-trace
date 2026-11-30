@@ -1,0 +1,33 @@
+{{- if .Values.serviceMonitor.enabled }}
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ include (printf "%s.fullname" .Chart.Name) . }}
+  {{- with .Values.serviceMonitor.namespace }}
+  namespace: {{ . }}
+  {{- end }}
+  labels:
+    {{- include (printf "%s.labels" .Chart.Name) . | nindent 4 }}
+    {{- with .Values.serviceMonitor.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+spec:
+  namespaceSelector:
+    matchNames:
+      - {{ .Release.Namespace }}
+  selector:
+    matchLabels:
+      {{- include (printf "%s.selectorLabels" .Chart.Name) . | nindent 6 }}
+  endpoints:
+    - port: miniotrace
+      path: /metrics
+      interval: {{ .Values.serviceMonitor.interval }}
+      {{- if .Values.serviceMonitor.metricPrefix }}
+      metricRelabelings:
+        - sourceLabels: [__name__]
+          regex: (minio_trace_.*)
+          targetLabel: __name__
+          replacement: {{ .Values.serviceMonitor.metricPrefix }}_$1
+          action: replace
+      {{- end }}
+{{- end }}
