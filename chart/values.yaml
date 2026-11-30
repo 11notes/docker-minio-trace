@@ -9,7 +9,7 @@ fullnameOverride: ""
 
 env:
   timezone: "Europe/Zurich"
-  endpoint: "minio:9000"
+  endpoint: "minio:9090"
   secret: "minio-secret"
 extraEnv: []
 
@@ -34,30 +34,25 @@ containerSecurityContext:
   allowPrivilegeEscalation: false
   readOnlyRootFilesystem: true
 
-startupProbe:
-  exec:
-    command:
-      - healthcheck
-  periodSeconds: 5
-  timeoutSeconds: 5
-  failureThreshold: 60
-
 readinessProbe:
   exec:
     command:
-      - healthcheck
-  periodSeconds: 10
-  timeoutSeconds: 5
+      - localhealth
+      - http://127.0.0.1:9090/metrics
+  initialDelaySeconds: 5
+  periodSeconds: 5
+  timeoutSeconds: 2
   failureThreshold: 3
-  successThreshold: 1
 
 livenessProbe:
   exec:
     command:
-      - healthcheck
-  periodSeconds: 20
-  timeoutSeconds: 10
-  failureThreshold: 6
+      - localhealth
+      - http://127.0.0.1:9090/metrics
+  initialDelaySeconds: 5
+  periodSeconds: 5
+  timeoutSeconds: 2
+  failureThreshold: 3
 
 resources: {}
 nodeSelector: {}
