@@ -1,0 +1,23 @@
+{
+  "image": "11notes/minio-trace",
+  "name": "minio-trace",
+  "root": "/minio-trace",
+  "semver": {
+    "version": "1.0.0"
+  },
+  "readme": {
+    "description": "Run minio-trace rootless and distroless.",
+    "introduction": "Export ```mc admin trace --call s3``` to prometheus metrics",
+    "built": {
+      "huncrys/minio-trace": "https://github.com/huncrys/minio-trace"
+    },
+    "distroless": {
+      "layers": [
+        "11notes/distroless",
+        "11notes/distroless:localhealth"
+      ]
+    }
+  },
+  "unraid": true,
+  "nobody": true
+}
